@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jobs | Handshake student prototype</title>
+<link rel="stylesheet" href="v4-style.css">
+<script defer src="v3-jobs.js"></script>
+<script defer src="v3-app.js"></script>
+<script defer src="calendar.js"></script>
+<script defer src="v4-events.js"></script>
+<script defer src="v3-inbox.js"></script>
+</head>
+<body>
+<aside aria-label="Handshake navigation">
+<strong class="brand" title="Handshake">h</strong>
+<div data-icon="home">Home</div><button data-icon="bag" class="current" id="jobsPage">Jobs</button>
+<button data-icon="mail" id="inboxPage">Inbox</button><button data-icon="calendar" id="eventsPage">Events</button><div data-icon="people">Network</div>
+<div data-icon="building">Employers</div><div data-icon="school">Career center</div>
+<span class="avatar">JR</span>
+</aside>
+<main>
+<header><h1>Jobs</h1><nav><button id="searchTab">Search</button><button id="savedTab">Saved</button></nav>
+<button id="switchPage"></button><button id="mobileInbox">Inbox</button>
+<button id="ai" role="switch" aria-label="AI summaries" aria-checked="false" title="Optional simulated AI summaries across Jobs and Events"><span>AI off</span><em></em></button>
+<small>Prototype with made-up data</small></header>
+<section id="inbox" hidden aria-label="Demo conversations">
+<div class="threads"><h3>Messages</h3><div id="threads"></div></div>
+<div class="conversation">
+<div class="chatTop"><div class="company" id="person"></div>
+<div class="perspective" role="group" aria-label="View conversation as"><span>View as</span><button id="student">Student</button><button id="recruiter">Recruiter</button></div></div>
+<p class="hint" id="hint"></p>
+<div id="messages" role="log" aria-label="Messages in conversation"></div>
+<form id="compose"><textarea rows="2" maxlength="1000" required aria-label="Write a demo reply" placeholder="Write a demo reply…"></textarea><button class="primary" disabled>Send</button></form>
+<p class="privacy">Demo only. Messages stay in this tab and reset on refresh.</p>
+</div></section>
+<section id="events" hidden>
+<div class="tools">
+<div class="fields"><label data-icon="search"><input type="search" id="eventQuery" placeholder="Search events or hosts" aria-label="Search events or hosts"></label>
+<label data-icon="calendar">From <input type="date" id="fromDate" aria-label="Events from"></label>
+<label>To <input type="date" id="toDate" aria-label="Events through"></label></div>
+<div class="filters"><button id="virtual">Virtual</button><button id="local">In person</button><button id="registeredOnly" aria-pressed="false">Registered</button><button class="link" id="resetEvents">Clear all</button></div>
+</div>
+<div class="eventBody">
+<div class="row"><b id="eventCount" role="status"></b>
+<label>Sort by <select aria-label="Sort events" id="eventSort">
+<option value="soon">Event date · Soonest first</option>
+<option value="later">Event date · Latest first</option>
+<option value="new">Date posted · Newest first</option>
+<option value="old">Date posted · Oldest first</option>
+</select></label></div>
+<div id="eventList"></div></div>
+</section>
+<div id="jobs">
+<section class="tools" aria-label="Job filters">
+<div class="fields">
+<label data-icon="search"><input id="query" type="search" placeholder="Search jobs, companies, or keywords" aria-label="Search jobs, companies, or keywords"></label>
+<label data-icon="pin"><input id="locationField" type="search" placeholder="City or state" aria-label="City or state"></label></div>
+<div class="filters">
+<button id="all" data-icon="sliders">All filters</button>
+<button id="intern">Internship</button><button id="full">Full-time</button>
+<button id="part">Part-time</button><button id="contract">Contract</button><button id="remote">Remote</button>
+<button id="move" data-icon="truck">Relocation assistance</button>
+<button id="rent" data-icon="house">Housing stipend</button>
+<button class="link" id="reset">Clear all</button>
+</div></section>
+<div class="layout">
+<section class="results"><div class="sort"><b id="count" role="status"></b><label>Sort by <select id="sort" aria-label="Sort results"><option>Relevance</option><option>Newest</option><option>Highest pay</option></select></label></div>
+<div id="list"></div></section>
+<article id="details" aria-label="Job details"></article>
+</div>
+</div></main>
+<dialog><form id="options">
+<div class="row"><h2>All filters</h2><button type="button" id="close" aria-label="Close">×</button></div>
+<fieldset><legend>Relocation & housing</legend>
+<p>Select both to require both benefits. Unlisted benefits won’t count as a match.</p>
+<label><input type="checkbox" name="move">Relocation assistance</label>
+<label><input type="checkbox" name="rent">Housing stipend</label></fieldset>
+<fieldset><legend>Job type</legend><label><input type="checkbox" name="intern">Internship</label><label><input type="checkbox" name="full">Full-time</label><label><input type="checkbox" name="part">Part-time</label><label><input type="checkbox" name="contract">Contract</label></fieldset>
+<fieldset><legend>Work location</legend><label><input type="checkbox" name="remote">Remote</label></fieldset>
+<fieldset><legend>Minimum hourly pay</legend><input type="number" name="pay" min="0" step=".5" aria-label="Minimum hourly pay" placeholder="$ per hour"></fieldset>
+<div class="row"><button type="button" class="link" id="clearDialog">Clear filters</button><button class="primary" id="apply"></button></div>
+</form></dialog>
+<dialog id="calendarDialog" aria-labelledby="calTitle"></dialog>
+</body></html>
